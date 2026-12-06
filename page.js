@@ -87,7 +87,6 @@ document.getElementById("copy-bibtex").addEventListener("click", function () {
     setTimeout(() => { button.innerHTML = COPY_ICON; button.setAttribute("aria-label", "Copy BibTeX"); }, 1500);
   });
 });
-});
 
 // Before/after comparison sliders.
 document.querySelectorAll(".compare").forEach((compare) => {

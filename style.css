@@ -91,7 +91,7 @@ sup { font-size: 0.65em; }
   text-decoration: none;
   transition: transform 0.15s ease;
 }
-.button span { font-weight: 400; opacity: 0.7; font-size: 0.85em; }
+.btn-text > span { font-weight: 400; opacity: 0.7; font-size: 0.85em; }
 .button.accent { background: var(--accent); }
 .button:hover { transform: translateY(-2px); }
 
@@ -456,8 +456,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 /* wordmark: KENT wearing Clark Kent's glasses */
 .acronym { display: block; }
 .wordmark { display: block; width: min(560px, 86vw); height: auto; margin: 0 auto; overflow: visible; }
-.wordmark .glasses { transform-origin: 320px 55px; animation: glasses-on 0.9s cubic-bezier(.2,.9,.3,1.2) 0.2s both; }
+.wordmark .glasses {
+  transform-origin: 320px 55px;
+  animation: glasses-on 0.9s cubic-bezier(.2,.9,.3,1.2) 0.2s both, glasses-bounce 5s ease-in-out 1.1s infinite;
+}
+/* drop on once, then a small bounce every 5 s; the glasses never leave */
 @keyframes glasses-on { from { transform: translateY(-38px) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes glasses-bounce {
+  0%, 78%, 100% { transform: none; }
+  84% { transform: translateY(-14px) rotate(-3deg); }
+  90% { transform: translateY(0) rotate(0); }
+  94% { transform: translateY(-5px) rotate(1.5deg); }
+  97% { transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) { .wordmark .glasses { animation: none; } }
 
 .step .shown { display: block; margin-top: 0.4rem; font-size: 0.85rem; font-style: italic; }
@@ -482,3 +493,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
 .top-anchor { position: absolute; top: 0; }
 #copy-bibtex { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; }
+
+.button { align-items: center; }
+.btn-icon { flex: none; display: block; }
+
+.button { align-items: center; gap: 0.55rem; }
+.btn-text { display: inline-flex; align-items: baseline; gap: 0.45rem; line-height: 1; }
+.btn-icon { width: 19px; height: 19px; }
+
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; }
+.brand img { width: 26px; height: 26px; display: block; }
