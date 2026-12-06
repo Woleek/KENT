@@ -1,6 +1,7 @@
 # KENT: Accessory-Based Identity Masking for Privacy-Preserving 3D Facial Avatars
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.01474-b31b1b.svg)](https://arxiv.org/abs/2612.01474)
+[![Project page](https://img.shields.io/badge/Project-page-d2452b.svg)](https://woleek.github.io/KENT/)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 
 Photorealistic head avatars show their subject's face in every frame they render, so face recognition (FR) can identify them. Most facial-privacy methods protect a face by modifying it, which removes the resemblance the avatar exists to provide.
