@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KENT: Accessory-Based Identity Masking for Privacy-Preserving 3D Facial Avatars</title>
+  <meta name="description" content="KENT protects 3D Gaussian head avatars from face recognition by optimizing only the accessory they wear, leaving the face unmodified.">
+  <meta property="og:title" content="KENT: Accessory-Based Identity Masking for Privacy-Preserving 3D Facial Avatars">
+  <meta property="og:description" content="Protect a 3D head avatar from face recognition by optimizing only the accessory it wears.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://woleek.github.io/KENT/">
+  <meta property="og:image" content="https://woleek.github.io/KENT/assets/social_card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://woleek.github.io/KENT/assets/social_card.jpg">
+  <meta name="theme-color" content="#f6f4f1">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="canonical" href="https://woleek.github.io/KENT/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <span id="top" class="top-anchor"></span>
+  <header class="topbar">
+    <a class="brand" href="#top">KENT</a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <a class="topbar-code" href="https://github.com/Woleek/KENT">GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1><span class="acronym" role="img" aria-label="KENT">
+          <svg class="wordmark" viewBox="0 0 640 220" aria-hidden="true">
+            <defs>
+              <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse">
+                <circle cx="4.5" cy="4.5" r="1.6" fill="#f2b8ab"/>
+              </pattern>
+            </defs>
+            <g class="letters" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="190" text-anchor="middle" letter-spacing="6">
+              <text x="326" y="206" fill="#1c1d21">KENT</text>
+              <text x="318" y="198" fill="#d2452b" stroke="#1c1d21" stroke-width="5" paint-order="stroke">KENT</text>
+              <text x="318" y="198" fill="url(#halftone)" opacity="0.55">KENT</text>
+            </g>
+            <g class="glasses" fill="none" stroke="#1c1d21" stroke-linejoin="round">
+              <rect x="196" y="22" width="104" height="66" rx="15" stroke-width="12" fill="rgba(255,255,255,0.55)"/>
+              <rect x="340" y="22" width="104" height="66" rx="15" stroke-width="12" fill="rgba(255,255,255,0.55)"/>
+              <path d="M300 44 Q320 32 340 44" stroke-width="10"/>
+              <path d="M196 38 L160 30" stroke-width="10" stroke-linecap="round"/>
+              <path d="M444 38 L480 30" stroke-width="10" stroke-linecap="round"/>
+              <path d="M212 36 L238 36" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M356 36 L382 36" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </span><span class="subtitle">Accessory-Based Identity Masking for<br class="wide-only"> Privacy-Preserving 3D Facial Avatars</span></h1>
+
+      <ul class="authors">
+        <li>Dawid Wolkiewicz<sup>1</sup></li>
+        <li>Anastasiya Pechko<sup>2</sup></li>
+        <li>Przemysław Spurek<sup>2</sup></li>
+        <li>Piotr Syga<sup>1</sup></li>
+      </ul>
+      <ul class="affiliations">
+        <li><a href="https://pwr.edu.pl/en/"><sup>1</sup> Wrocław University of Science and Technology</a></li>
+        <li><a href="https://en.uj.edu.pl/en"><sup>2</sup> Jagiellonian University</a></li>
+      </ul>
+
+      <div class="links">
+        <a class="button" href="https://arxiv.org/abs/2612.01474">Paper <span>arXiv</span></a>
+        <a class="button accent" href="https://github.com/Woleek/KENT">Code <span>GitHub</span></a>
+        <a class="button" href="#citation">BibTeX <span>Cite</span></a>
+      </div>
+
+      <figure class="teaser">
+        <a href="assets/teaser.png"><img src="assets/teaser.png" width="2059" height="680" alt="Comic strip: the subject's reference photo; the avatar with plain Clark Kent glasses is matched to it (That's him!); the same avatar wearing KENT's fire-styled glasses is not matched (Never seen him.), from the front and turned 23 degrees either way."></a>
+        <figcaption>Plain glasses: recognized. The same glasses after KENT: not recognized, from the front or turned 23° either way.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="overview">
+      <p class="label">Overview</p>
+      <div class="two-col">
+        <h2>Change the glasses,<br> not the face.</h2>
+        <div>
+          <p>A photorealistic head avatar shows its subject's face in every frame it renders, so face recognition can identify it. Most facial-privacy methods protect a face by modifying it, at the cost of the resemblance the avatar exists to provide.</p>
+          <p>KENT leaves every face parameter unmodified. It optimizes only an accessory the avatar wears, such as glasses, so that recognizers no longer match the rendered avatar to the subject, and stylizes the accessory from a text prompt so it looks deliberately chosen.</p>
+        </div>
+      </div>
+      <div class="compare-wrap">
+        <div class="compare" id="compare" style="--pos: 50%">
+          <video class="base" src="assets/video/plain.mp4" poster="assets/video/plain_poster.webp" width="720" height="720" muted loop playsinline autoplay preload="auto" aria-label="Animated avatar with the plain glasses"></video>
+          <video class="top" src="assets/video/kent.mp4" poster="assets/video/kent_poster.webp" width="720" height="720" muted loop playsinline autoplay preload="auto" aria-label="The same animation with the glasses optimized by KENT"></video>
+          <span class="compare-label left">Plain glasses</span>
+          <span class="compare-label right">KENT</span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the plain glasses with the KENT glasses">
+        </div>
+        <div class="compare-side">
+          <figure class="onfile">
+            <img src="assets/hero/ref.webp" width="440" height="504" alt="Photo of the subject on file">
+            <figcaption>Reference photo</figcaption>
+          </figure>
+          <div class="side-text">
+          <p>Drag the divider. The avatar turns and changes expression; the face is identical on both sides, only the glasses differ.</p>
+          <p class="prompt-line">Style prompt: <svg class="fire-word" viewBox="0 0 104 80" role="img" aria-label="fire">
+              <defs>
+                <linearGradient id="fire-fill" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#9e1203"/>
+                  <stop offset="0.35" stop-color="#e2390b"/>
+                  <stop offset="0.65" stop-color="#ff8c1a"/>
+                  <stop offset="1" stop-color="#ffe27a"/>
+                </linearGradient>
+                <filter id="flames" x="-30%" y="-120%" width="160%" height="260%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04 0.14" numOctaves="2" seed="7" result="noise">
+                    <animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="0.9s" repeatCount="indefinite" calcMode="discrete"/>
+                  </feTurbulence>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" result="licked"/>
+                  <feGaussianBlur in="licked" stdDeviation="1.6" result="soft"/>
+                  <feComponentTransfer in="soft"><feFuncA type="linear" slope="1.4"/></feComponentTransfer>
+                </filter>
+                <filter id="glow" x="-30%" y="-60%" width="160%" height="220%">
+                  <feGaussianBlur stdDeviation="4"/>
+                </filter>
+              </defs>
+              <g font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="46" text-anchor="start">
+                <text x="4" y="66" fill="#ff6a00" opacity="0.55" filter="url(#glow)">fire</text>
+                <g class="flame-lick"><text x="4" y="54" fill="#ff8a1f" filter="url(#flames)" opacity="0.9">fire</text></g>
+                <g class="flame-lick l2"><text x="7" y="44" fill="#ffcf4a" filter="url(#flames)" opacity="0.65" font-size="40">fire</text></g>
+                <text x="4" y="66" fill="url(#fire-fill)" stroke="#7a1002" stroke-width="1.2" paint-order="stroke">fire</text>
+              </g>
+            </svg></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h3>Abstract</h3>
+        <p>Every frame a photorealistic head avatar renders shows its subject's face, and the avatars we evaluate verify as their subjects at a 100% true-accept rate. Most facial-privacy methods would protect such an avatar by modifying its face, at the cost of the resemblance it is built to provide. We present KENT, which protects a 3D Gaussian head avatar from face recognition by optimizing only the accessory it wears, leaving the face unmodified. KENT optimizes all parameters of the accessory's Gaussians to lower the rendered avatar's similarity to a photograph of the subject under an ensemble of recognizers and sampled camera poses. To make the accessory appear deliberately chosen, we stylize it from a user's text prompt, adapting CLIP-guided Gaussian stylization. On 62 NeRSemble avatars and against held-out recognizers, KENT reaches a mean protection rate of 0.62, the highest among the compared accessory-based methods. The optimized accessory changes 8.4% of the visible face pixels, yet matches the protection of CLIP2Protect (0.61), which changes 75.4%. In a user study with 72 participants, KENT is rated the most natural of the protection methods and is ranked first in 57.3% of image and 65.3% of video rankings.</p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <p class="label">Method</p>
+      <div class="two-col">
+        <h2>Only the accessory<br> is optimized.</h2>
+        <p>The avatar is a set of 3D Gaussians bound to a FLAME head. KENT freezes the face Gaussians and updates position, color, scale, rotation and opacity of the accessory Gaussians, for 300 steps.</p>
+      </div>
+
+      <ol class="flow">
+        <li class="step">
+          <div class="step-head"><span class="step-num">1</span><h3>Wear</h3></div>
+          <img src="assets/hero/plain.webp" width="920" height="920" alt="Avatar with the plain glasses" loading="lazy">
+          <p>Attach the accessory to the avatar. The face stays frozen.</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">2</span><h3>Render</h3></div>
+          <div class="poses">
+            <img src="assets/hero/mid_0.webp" width="920" height="920" alt="Avatar at step 150 of the optimization, frontal" loading="lazy">
+            <img src="assets/hero/mid_l.webp" width="920" height="920" alt="Avatar at step 150, turned" loading="lazy">
+            <img src="assets/hero/mid_r.webp" width="920" height="920" alt="Avatar at step 150, turned the other way and tilted" loading="lazy">
+          </div>
+          <p>Each step renders the avatar from 5 poses sampled around the frontal view.<span class="shown">Shown: step 150 of 300.</span></p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">3</span><h3>Score</h3></div>
+          <ul class="chips">
+            <li class="id">Identity <small>3 face recognizers vs. the photo</small></li>
+            <li>Style <small>CLIP, text prompt</small></li>
+            <li>Content <small>VGG, stay close to the original</small></li>
+            <li>Smoothness <small>total variation on the accessory</small></li>
+          </ul>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">4</span><h3>Update</h3></div>
+          <img src="assets/hero/ours_0.webp" width="920" height="920" alt="Avatar with the optimized fire glasses" loading="lazy">
+          <p>Rescale and combine the gradients, take an Adam step, and bound Gaussian growth.<span class="shown">Shown: the result after 300 steps.</span></p>
+        </li>
+      </ol>
+
+      <figure class="pipeline">
+        <a href="assets/pipeline.png"><img src="assets/pipeline.png" width="2207" height="1211" loading="lazy" alt="Detailed KENT pipeline: render the avatar with the edited and the original accessory at sampled poses; identity loss under three surrogate recognizers against the photo; CLIP directional and patch losses for style; VGG content loss; graph total variation on the accessory parameters; gradients are normalized, weighted and combined for an Adam step followed by a growth bound."></a>
+        <figcaption><b>The full pipeline.</b> (0) Only the accessory Gaussians are optimized; the face Gaussians stay frozen. (1) Each step renders the avatar at K poses drawn from the pose prior, once with the current accessory (edited) and once with its initial values (original, the anchor). (2) The identity loss compares the edited render with the reference photo under each of three surrogate face recognizers; CLIP directional and patch losses align the render's change from the anchor with the style prompt; a VGG content loss keeps the render close to the anchor; and a total-variation term smooths the accessory parameters directly. (3) The identity gradient and the normalized style, content and smoothness gradients are weighted and rescaled into one Adam step, followed by a bound on Gaussian growth.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="results">
+      <p class="label">Results</p>
+      <div class="two-col">
+        <h2>Strong protection,<br> small footprint.</h2>
+        <p>62 NeRSemble avatars, leave-one-out over four recognizers (IR152, IRSE50, MobileFace, FaceNet): each one is held out from optimization and used for testing, at a false-accept rate of 10<sup>−3</sup>. Scores on this page are FaceNet cosine similarity to the subject's photo; above 0.498 counts as a match.</p>
+      </div>
+
+      <div class="stats">
+        <div><strong>0.62</strong><span>mean protection rate, the highest among accessory-based methods</span></div>
+        <div><strong>8.4%</strong><span>of visible face pixels changed, the smallest among protection methods</span></div>
+        <div><strong>57.3% / 65.3%</strong><span>ranked most natural in images / videos by 72 participants</span></div>
+      </div>
+
+      <ul class="findings">
+        <li><b>Protection comes from the optimization, not the occlusion.</b> Plain and random-color accessories protect at most 1 of 62 subjects per recognizer.</li>
+        <li><b>It holds across viewpoints.</b> Over a 9×9 grid of views, the plain accessory reaches VRL-AUC 0.366 and op-leak 0.95; KENT lowers them to 0.096 and 0.50.</li>
+        <li><b>Geometry matters.</b> Over color-only optimization, scale and rotation account for 0.071 of the 0.092 margin reduction.</li>
+      </ul>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Every method on the same avatar</h3>
+          <div class="tabs" role="tablist" aria-label="Subject">
+            <button type="button" role="tab" data-subject="306" aria-selected="true">Subject 306</button>
+            <button type="button" role="tab" data-subject="480" aria-selected="false">Subject 480</button>
+            <button type="button" role="tab" data-subject="264" aria-selected="false">Subject 264</button>
+          </div>
+        </div>
+        <div class="gallery" id="gallery" aria-live="polite"></div>
+        <p class="caption"><span class="dot match"></span>recognized <span class="dot no"></span>not recognized. FaceNet was held out from every method's optimization.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Mean PR&nbsp;↑</th><th>Re@50&nbsp;↓</th><th>VRL-AUC&nbsp;↓</th><th>Mod-area&nbsp;↓</th><th>LPIPS&nbsp;↓</th><th>KID&nbsp;↓</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><td colspan="7">Controls</td></tr>
+            <tr><td>Unmodified avatar</td><td>0.00</td><td>1.00</td><td>0.658</td><td>0%</td><td>0</td><td>5.0</td></tr>
+            <tr><td>Plain accessory</td><td>0.01</td><td>1.00</td><td>0.366</td><td>6.6%</td><td>0.095</td><td>15.0</td></tr>
+            <tr><td>Random-color accessory</td><td>0.00</td><td>1.00</td><td>0.410</td><td>6.5%</td><td>0.080</td><td>17.1</td></tr>
+            <tr class="group"><td colspan="7">Accessory-based</td></tr>
+            <tr><td>Adv-Glasses</td><td>0.07</td><td>0.99</td><td>–</td><td>10.8%</td><td>0.124</td><td>21.4</td></tr>
+            <tr><td>NatMask</td><td>0.35</td><td>0.93</td><td>0.154</td><td>41.8%</td><td>0.186</td><td>35.6</td></tr>
+            <tr class="ours"><td>KENT (ours)</td><td>0.62</td><td>0.63</td><td>0.096</td><td>8.4%</td><td>0.099</td><td>19.3</td></tr>
+            <tr class="group"><td colspan="7">Image-space</td></tr>
+            <tr><td>Fawkes</td><td>0.94</td><td>0.21</td><td>–</td><td>70.6%</td><td>0.111</td><td>10.4</td></tr>
+            <tr><td>LowKey</td><td>0.88</td><td>0.41</td><td>–</td><td>70.2%</td><td>0.065</td><td>6.5</td></tr>
+            <tr><td>CLIP2Protect</td><td>0.61</td><td>0.65</td><td>–</td><td>75.4%</td><td>0.072</td><td>4.9</td></tr>
+            <tr><td>WeakDiffPure</td><td>0.98</td><td>0.07</td><td>–</td><td>70.0%</td><td>0.042</td><td>5.3</td></tr>
+            <tr class="group"><td colspan="7">Face-surface</td></tr>
+            <tr><td>Protego</td><td>0.81</td><td>0.35</td><td>0.282</td><td>52.4%</td><td>0.079</td><td>11.7</td></tr>
+            <tr><td>AEGIS</td><td>0.99</td><td>0.06</td><td>0.005</td><td>89.8%</td><td>0.030</td><td>5.5</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">PR: fraction of subjects whose frontal render is not matched to a held-out photo. Re@50: fraction retrieved among the 50 nearest of ~10k gallery identities. VRL-AUC: identity leakage over a 9×9 grid of views. Mod-area and LPIPS: change of the face against the unmodified avatar. KID (×100) against the subjects' real photos. Means over subjects and the four held-out recognizers.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>One avatar, four prompts</h3>
+          <div class="tabs" role="tablist" aria-label="View">
+            <button type="button" role="tab" data-view="p0.5" aria-selected="false">Yaw +29°</button>
+            <button type="button" role="tab" data-view="p0.0" aria-selected="true">Front</button>
+            <button type="button" role="tab" data-view="m0.5" aria-selected="false">Yaw −29°</button>
+          </div>
+        </div>
+        <div class="prompts" id="prompts" aria-live="polite"></div>
+        <p class="caption">Same glasses, four prompts. Protection holds whichever look you pick.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Plain or KENT? Drag to compare</h3>
+        </div>
+        <div class="slider-grid" id="slider-grid"></div>
+        <p class="caption">Plain glasses on the left, KENT's "fire" glasses on the right.</p>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <p class="label">Citation</p>
+      <div class="bibtex">
+        <button type="button" id="copy-bibtex" aria-label="Copy BibTeX" title="Copy BibTeX"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<pre id="bibtex-text">@article{wolkiewicz2026kent,
+  title   = {KENT: Accessory-Based Identity Masking for Privacy-Preserving 3D Facial Avatars},
+  author  = {Wolkiewicz, Dawid and Pechko, Anastasiya and Spurek, Przemysław and Syga, Piotr},
+  journal = {arXiv preprint arXiv:2612.01474},
+  year    = {2026}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="page.js"></script>
+</body>
+</html>
