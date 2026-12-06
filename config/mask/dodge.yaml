@@ -1,0 +1,45 @@
+# KENT masking, geometry-driven dodging with graph-smoothing regularizers and no style.
+# Usage: uv run python scripts/mask_accessory.py --config config/mask/dodge.yaml --avatar-dir <avatar_dir>
+# Override --embedders to hold a surrogate out, e.g. --embedders ir152 mobileface facenet.
+
+embedders:               # face recognition surrogate models
+  - ir152
+  - irse50
+  - mobileface
+  - facenet
+
+k_angles: 5              # camera views sampled per step
+aggregation: mean
+
+camera_angles: [-0.5, 0.5, -0.5, 0.5, 0.0, 0.0]   # x_min x_max y_min y_max z_min z_max (radians)
+camera_sampling: gaussian        # gaussian (frontal-biased) or uniform
+camera_angle_std_scale: 0.20     # std of gaussian sampling, as a fraction of the range
+
+seed: 42
+output_name: Dodge
+
+optimize_target: all     # accessory DOF to optimize: any of position, dc, ac, scale, rotation, opacity, or all
+lambda_fr: 1.0           # weight of the face recognition loss
+
+fr_smooth_steps: 10      # graph low-pass steps on the FR gradient over the accessory kNN graph
+fr_smooth_alpha: 0.5
+deform_smooth_steps: 2   # deformation projection steps over the accessory kNN graph
+deform_smooth_alpha: 0.5
+
+scale_barrier_weight: 1.0   # penalty on splats whose scale exceeds the field median by more than the band
+scale_barrier_band: 3.69    # band in natural-log units of the scale ratio to the median
+
+lr_opacity: 0.05
+
+iterations: 300
+# Intermediate checkpoints are off; enable per run with --checkpoint-steps or --checkpoint-every.
+# checkpoint_steps: [200, 250, 300]
+
+fr_ensemble:
+  normalization_epsilon: 1.0e-8
+  low_norm_threshold: 1.0e-12
+  loss_weight_ema: 0.8     # EMA factor for per-surrogate loss weighting
+  debug: false
+
+show_preview: false
+checkpoint_every: 0

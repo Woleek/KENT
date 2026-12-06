@@ -1,0 +1,78 @@
+# KENT masking with CLIP style transfer: base.yaml plus a style objective.
+# Usage: uv run python scripts/mask_accessory.py --config config/mask/style.yaml --avatar-dir <avatar_dir>
+
+embedders:               # face recognition surrogate models
+  - ir152
+  - irse50
+  - mobileface
+  - facenet
+
+k_angles: 5              # camera views sampled per step
+aggregation: mean
+
+camera_angles: [-0.5, 0.5, -0.5, 0.5, 0.0, 0.0]   # x_min x_max y_min y_max z_min z_max (radians)
+camera_sampling: gaussian        # gaussian (frontal-biased) or uniform
+camera_angle_std_scale: 0.20     # std of gaussian sampling, as a fraction of the range
+
+anchor_sampling: grid    # pose set used for lattice anchors
+
+seed: 42
+output_name: Styled
+
+optimize_target: all     # accessory DOF to optimize: any of position, dc, ac, scale, rotation, opacity, or all
+lambda_fr: 1.0           # weight of the face recognition loss
+
+epsilon_scale: 3.0       # cap on per-splat scale growth as a ratio to its initial size (null = uncapped)
+
+fr_smooth_steps: 0       # graph smoothing of the FR gradient (0 = off)
+deform_smooth_steps: 0   # graph smoothing of the deformation (0 = off)
+
+scale_barrier_weight: 1.0   # penalty on splats whose scale exceeds the field median by more than the band
+scale_barrier_band: 3.69    # band in natural-log units of the scale ratio to the median
+
+lambda_tv: 0.5           # graph total-variation regularizer weight (0 = off)
+
+lr_opacity: 0.05
+lr_position_final: 0.0001   # equal to the initial position LR, so no decay
+
+# Style target: a text prompt, or style_image for an image reference. Remove both to disable style.
+style_prompt: "Fire"
+# style_image: /path/to/style.jpg
+
+object_prompt: "glasses"   # bare noun phrase naming the accessory class
+
+anchor_mode: exact       # exact: render the reference at each sampled pose; lattice: precomputed poses
+n_anchor_poses: 32       # requested lattice size (lattice mode only; rounded to a grid)
+
+num_crops: 32            # CLIP patch crops per step
+patch_checkpoint: true   # recompute patch activations in backward to save memory
+
+lambda_style: 0.5        # weight of the CLIP style term (directional + patch)
+lambda_vgg: 0.4          # weight of the VGG content-preservation term (0 = off)
+
+lambda_clip_dir: 5.0     # relative weight of the global (directional) CLIP term
+lambda_clip_patch: 90.0  # relative weight of the local (patch) CLIP term
+
+pull_ema_alpha: 0.9      # EMA smoothing of each term's gradient pull
+pull_calib_start: 5      # baseline calibration window [start, end) in steps
+pull_calib_end: 20
+
+lr_color: 0.01
+lr_position: 0.0001
+lr_ac: 0.005             # learning rate of the higher-order SH coefficients
+
+iterations: 300
+# Intermediate checkpoints are off; enable per run with --checkpoint-steps or --checkpoint-every.
+# checkpoint_steps: [150, 200, 250, 300]
+
+monitor_every: 0         # log per-term gradient norms to <run_dir>/monitor.jsonl every N steps (0 = off)
+
+fr_ensemble:
+  normalization_epsilon: 1.0e-8
+  low_norm_threshold: 1.0e-12
+  loss_weight_ema: 0.8     # EMA factor for per-surrogate loss weighting
+  debug: false
+  weight_by_margin: false  # weight surrogates by margin past threshold instead of raw loss
+
+show_preview: false
+checkpoint_every: 0

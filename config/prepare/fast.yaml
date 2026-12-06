@@ -1,0 +1,46 @@
+# prepare_avatar.py reduced-cost configuration (fewer sequences, epochs and iterations).
+# Usage: uv run python scripts/prepare_avatar.py --config config/prepare/fast.yaml --subject-ids 306
+
+# NeRSemble participant IDs (or pass --subject-ids).
+# subject_ids:
+#   - "306"
+#   - "304"
+
+# Avatars prepared concurrently (GPU-bound).
+jobs: 2
+
+force_restart: false
+skip_vhap: false
+
+dataset_dir: datasets/TEST_fast
+vhap_root: external/VHAP
+
+# Single sequence; optional ones are commented out.
+sequences:
+  - EMO-1-shout+laugh
+  # - EXP-2-eyes
+  # - EXP-5-mouth
+
+"yes": true
+n_download_workers: 8
+
+# Faster than star, slightly less accurate.
+vhap_landmark_source: face-alignment
+
+vhap_matting_method: background_matting_v2
+
+# Skip evaluation passes and image/mesh writes during tracking.
+vhap_run_eval: false
+vhap_log_media: false
+
+vhap_resume: true
+
+vhap_global_epochs: 15
+
+vhap_sequential_steps: 30
+
+train_iterations: 15000
+
+keep_raw: false
+keep_vhap: false
+keep_log: false

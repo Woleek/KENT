@@ -1,0 +1,6 @@
+[submodule "GaussianAvatars"]
+	path = external/GaussianAvatars
+	url = https://github.com/Woleek/GaussianAvatars.git
+[submodule "VHAP"]
+	path = external/VHAP
+	url = https://github.com/Woleek/VHAP.git

@@ -1,0 +1,76 @@
+# prepare_avatar.py defaults.
+# Usage: uv run python scripts/prepare_avatar.py --config config/prepare/default.yaml --subject-ids 306
+# Explicit CLI flags override these values.
+
+# NeRSemble participant IDs (or pass --subject-ids).
+# subject_ids:
+#   - "306"
+#   - "304"
+
+# Avatars prepared concurrently; 1 runs sequentially in-process, >1 runs parallel subprocesses (GPU-bound).
+jobs: 1
+
+# Resume from this step: download | vhap | train | render | gt | cleanup
+# start_from: null
+
+# Ignore the saved pipeline state (.prepare_state.json) and restart.
+force_restart: false
+
+# Skip VHAP tracking and reuse an existing dataset_dir/vhap/.
+skip_vhap: false
+
+# Working directory; holds raw/, vhap/, train/ while preparing, and the outputs avatars/<id>/ and renders/<id>.png.
+dataset_dir: datasets/Avatars
+
+# Subject photos are written to <gt_dir>/images/<id>/.
+gt_dir: datasets/Avatars
+
+# VHAP repository clone (or set VHAP_ROOT).
+vhap_root: external/VHAP
+
+# NeRSemble sequences to download and train on.
+sequences:
+  - EMO-1-shout+laugh
+  - EMO-2-surprise+fear
+  - EMO-3-angry+sad
+  - EMO-4-disgust+happy
+  - EXP-2-eyes
+  - EXP-3-cheeks+nose
+  - EXP-4-lips
+  - EXP-5-mouth
+  - EXP-8-jaw-1
+  - EXP-9-jaw-2
+
+# Auto-accept the nersemble-data download prompt.
+"yes": false
+
+n_download_workers: 4
+
+# VHAP landmark detector: star (more accurate) | face-alignment (faster).
+vhap_landmark_source: star
+
+# VHAP matting: background_matting_v2 (needs a BACKGROUND sequence) | robust_video_matting.
+vhap_matting_method: background_matting_v2
+
+# Run evaluation passes during tracking.
+vhap_run_eval: true
+
+# Save image grids and meshes during tracking.
+vhap_log_media: true
+
+# Resume interrupted VHAP tracking from the latest checkpoint.
+vhap_resume: true
+
+# Global optimisation epochs.
+vhap_global_epochs: 30
+
+# Steps per frame in sequential tracking.
+vhap_sequential_steps: 50
+
+# GaussianAvatars training iterations.
+train_iterations: 30000
+
+# Keep the raw download, VHAP workspace and prepare.log after cleanup.
+keep_raw: false
+keep_vhap: false
+keep_log: true

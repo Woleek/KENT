@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+# External dependencies & data (large, not tracked)
+models/*
+datasets/*
+output/*
+aligned_accessories/*
+data/*
+docs/literature/*
+config/mask/ablation/*
+results/*
+
+# IDE
+.vscode
+.github
+
+# third-party repos; only the submodules are tracked
+external/*
+!external/GaussianAvatars
+!external/VHAP
+
+
+# other
+runs/*
+!runs/run_masking.py
